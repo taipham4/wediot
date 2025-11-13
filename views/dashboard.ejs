@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Motion Alert Dashboard</title>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/dashboard.js"></script>
+</head>
+<body>
+<h1>Hệ thống cảnh báo chuyển động</h1>
+
+<button id="btn-alert">Tắt cảnh báo</button>
+<select id="buzzer-time">
+  <option value="1">1s</option>
+  <option value="3">3s</option>
+  <option value="5">5s</option>
+  <option value="10">10s</option>
+</select>
+<button id="set-buzzer">Set thời gian còi</button>
+
+<h2>Lịch sử cảnh báo</h2>
+<table border="1">
+<thead>
+<tr>
+<th>STT</th><th>Giờ</th><th>Phút</th><th>Giây</th><th>Ngày</th><th>Tháng</th><th>Năm</th><th>Xóa</th>
+</tr>
+</thead>
+<tbody id="history-table">
+<% history.forEach(h => { %>
+<tr>
+<td><%= h.stt %></td>
+<td><%= h.hour %></td>
+<td><%= h.minute %></td>
+<td><%= h.second %></td>
+<td><%= h.day %></td>
+<td><%= h.month %></td>
+<td><%= h.year %></td>
+<td><button class="delete-btn" data-stt="<%= h.stt %>">Xóa</button></td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+</body>
+</html>

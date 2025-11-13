@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Node-RED & Open Dashboard",
+      "type": "shell",
+      "command": "start cmd /k \"node-red\" & timeout /t 5 & start http://127.0.0.1:1880/ui",
+      "problemMatcher": []
+    }
+  ]
+}
